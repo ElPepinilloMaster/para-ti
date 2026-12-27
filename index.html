@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf2f8" />
+  <meta property="og:title" content="Un pequeño lugar para ti ♡" />
+  <meta property="og:description" content="Preparé un pequeño lugar pensando en ti." />
+  <title>Un pequeño lugar para ti ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo delicado con corazones, estrellas y flores -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Barra superior con control de música opcional -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="app-brand">Un pequeño lugar para ti ♡</div>
+      <div class="music-controls">
+        <button id="music-toggle" class="pill-btn" type="button" aria-label="Reproducir o pausar música">
+          <span id="music-ico">🎵</span>
+          <span id="music-txt">Música</span>
+        </button>
+        <input id="music-volume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen de música" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación discreta entre etapas -->
+  <nav class="stage-nav" aria-label="Etapas del recorrido">
+    <div class="stage-steps" id="stage-steps">
+      <button class="stage-tab active" data-stage="1" type="button"><span class="tab-ico">🌸</span><span>Inicio</span></button>
+      <button class="stage-tab" data-stage="2" type="button"><span class="tab-ico">💌</span><span>Mensajes</span></button>
+      <button class="stage-tab" data-stage="3" type="button"><span class="tab-ico">🎮</span><span>Juegos</span></button>
+      <button class="stage-tab" data-stage="4" type="button"><span class="tab-ico">💭</span><span>Preguntas</span></button>
+      <button class="stage-tab" data-stage="5" type="button"><span class="tab-ico">✉️</span><span>Carta</span></button>
+    </div>
+  </nav>
+
+  <main class="app-container">
+    <!-- ==================== ETAPA 1: BIENVENIDA ==================== -->
+    <section id="stage-1" class="stage active" aria-labelledby="welcome-title">
+      <div class="card welcome-card">
+        <span class="stage-eyebrow">Etapa 1 de 5 · Bienvenida</span>
+
+        <div class="polaroid-frame">
+          <div class="polaroid-photo" id="polaroid-photo"></div>
+          <div class="polaroid-caption" id="polaroid-caption"></div>
+        </div>
+
+        <h1 class="stage-title" id="welcome-title"></h1>
+        <p class="stage-subtitle" id="welcome-subtitle"></p>
+
+        <button class="btn-primary" id="welcome-start-btn" type="button"></button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 2: MENSAJES PERSONALES ==================== -->
+    <section id="stage-2" class="stage" aria-labelledby="messages-title">
+      <div class="stage-header">
+        <span class="stage-eyebrow">Etapa 2 de 5 · Para ti</span>
+        <h2 class="stage-title" id="messages-title"></h2>
+        <p class="stage-subtitle">Toca cada tarjeta para descubrir un pequeño mensaje.</p>
+      </div>
+
+      <div class="messages-list" id="messages-list"></div>
+
+      <button class="btn-primary" id="to-games-btn" type="button" style="display:none;"></button>
+
+      <div class="stage-nav-footer">
+        <button class="btn-secondary" type="button" onclick="goToStage(1)">← Volver al inicio</button>
+        <button class="btn-secondary" type="button" onclick="goToStage(3)">Ir a los juegos →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3: CINCO MINIJUEGOS ==================== -->
+    <section id="stage-3" class="stage" aria-labelledby="games-title">
+      <div class="stage-header">
+        <span class="stage-eyebrow">Etapa 3 de 5 · Minijuegos</span>
+        <h2 class="stage-title" id="games-title"></h2>
+        <p class="stage-subtitle" id="games-subtitle"></p>
+      </div>
+
+      <!-- 5 indicadores de progreso -->
+      <div class="games-progress-bar" id="games-progress-bar">
+        <button class="game-pill active" data-game="1" type="button"><span class="gp-status">❤️</span><span>Atrapa</span></button>
+        <button class="game-pill" data-game="2" type="button"><span class="gp-status">🧩</span><span>Puzzle</span></button>
+        <button class="game-pill" data-game="3" type="button"><span class="gp-status">🃏</span><span>Parejas</span></button>
+        <button class="game-pill" data-game="4" type="button"><span class="gp-status">✨</span><span>Raspa</span></button>
+        <button class="game-pill" data-game="5" type="button"><span class="gp-status">🌸</span><span>Busca</span></button>
+      </div>
+
+      <div class="card">
+        <!-- JUEGO 1: ATRAPA CORAZONES -->
+        <div id="game-1" class="game-panel active">
+          <div class="game-meta">
+            <span>Juego 1: Atrapa corazones</span>
+            <span>Puntos: <strong id="catch-score">0</strong> / 10</span>
+          </div>
+          <p class="stage-subtitle">Toca o haz clic en los corazones que caen hasta juntar 10.</p>
+          <div class="catch-arena" id="catch-arena"></div>
+          <button class="btn-secondary" id="catch-restart-btn" type="button">🔄 Jugar de nuevo</button>
+          <div class="victory-box" id="victory-1">
+            <p id="victory-text-1"></p>
+            <button class="btn-primary" type="button" onclick="selectGame(2)">Siguiente juego: Puzzle 🧩 →</button>
+          </div>
+        </div>
+
+        <!-- JUEGO 2: ROMPECABEZAS 9 PIEZAS -->
+        <div id="game-2" class="game-panel">
+          <div class="game-meta">
+            <span>Juego 2: Un recuerdo por descubrir</span>
+            <span>Movimientos: <strong id="puzzle-moves">0</strong></span>
+          </div>
+          <p class="stage-subtitle">Toca dos piezas para intercambiarlas hasta formar la imagen completa (1 al 9).</p>
+          <div class="puzzle-grid" id="puzzle-grid"></div>
+          <button class="btn-secondary" id="puzzle-restart-btn" type="button">🔄 Mezclar de nuevo</button>
+          <div class="victory-box" id="victory-2">
+            <p id="victory-text-2"></p>
+            <button class="btn-primary" type="button" onclick="selectGame(3)">Siguiente juego: Parejas 🃏 →</button>
+          </div>
+        </div>
+
+        <!-- JUEGO 3: ENCUENTRA LAS PAREJAS -->
+        <div id="game-3" class="game-panel">
+          <div class="game-meta">
+            <span>Juego 3: Encuentra las parejas</span>
+            <span>Intentos: <strong id="mem-moves">0</strong> · Parejas: <strong id="mem-pairs">0</strong>/6</span>
+          </div>
+          <p class="stage-subtitle">Voltea dos tarjetas a la vez y encuentra las 6 parejas.</p>
+          <div class="memory-grid" id="memory-grid"></div>
+          <button class="btn-secondary" id="mem-restart-btn" type="button">🔄 Volver a jugar</button>
+          <div class="victory-box" id="victory-3">
+            <p id="victory-text-3"></p>
+            <button class="btn-primary" type="button" onclick="selectGame(4)">Siguiente juego: Raspa ✨ →</button>
+          </div>
+        </div>
+
+        <!-- JUEGO 4: DESCUBRE EL SECRETO (RASPA) -->
+        <div id="game-4" class="game-panel">
+          <div class="game-meta">
+            <span>Juego 4: Descubre el secreto</span>
+            <span>Descubierto: <strong id="scratch-pct">0%</strong></span>
+          </div>
+          <p class="stage-subtitle">Desliza tu dedo o el mouse sobre la tarjeta plateada para rasparla.</p>
+          <div class="scratch-wrap">
+            <div class="scratch-secret-text" id="scratch-secret-text"></div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" id="scratch-reveal-btn" type="button" style="flex:1;">✨ Revelar con un toque</button>
+            <button class="btn-secondary" id="scratch-reset-btn" type="button">🔄 Cubrir de nuevo</button>
+          </div>
+          <div class="victory-box" id="victory-4">
+            <p id="victory-text-4"></p>
+            <button class="btn-primary" type="button" onclick="selectGame(5)">Último juego: Busca el corazón 🌸 →</button>
+          </div>
+        </div>
+
+        <!-- JUEGO 5: ENCUENTRA EL CORAZÓN PERDIDO -->
+        <div id="game-5" class="game-panel">
+          <div class="game-meta">
+            <span>Juego 5: Encuentra el corazón perdido</span>
+            <span id="find-status">Explora la escena ✨</span>
+          </div>
+          <p class="stage-subtitle">Hay un corazón especial escondido entre las flores y estrellas. Toca los elementos para encontrarlo.</p>
+          <div class="hidden-scene" id="hidden-scene"></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary" id="find-hint-btn" type="button" style="flex:1;">💡 Dame una pista</button>
+            <button class="btn-secondary" id="find-reset-btn" type="button">🔄 Reiniciar</button>
+          </div>
+          <div class="victory-box" id="victory-5">
+            <p id="victory-text-5"></p>
+            <button class="btn-primary" type="button" onclick="goToStage(4)">Continuar a las preguntas 💭 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner cuando completa los 5 juegos -->
+      <div class="all-games-done-banner" id="all-games-done">
+        <p id="all-games-done-text" style="font-weight:700; color:var(--text-heading);"></p>
+        <button class="btn-primary" type="button" onclick="goToStage(4)">Ir a las preguntas ♡</button>
+      </div>
+
+      <div class="stage-nav-footer">
+        <button class="btn-secondary" type="button" onclick="goToStage(2)">← Mensajes</button>
+        <button class="btn-secondary" type="button" onclick="goToStage(4)">Preguntas →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 4: PREGUNTAS INTERACTIVAS ==================== -->
+    <section id="stage-4" class="stage" aria-labelledby="quiz-title">
+      <div class="stage-header">
+        <span class="stage-eyebrow">Etapa 4 de 5 · Conociéndote</span>
+        <h2 class="stage-title" id="quiz-title"></h2>
+        <p class="stage-subtitle">Responde con total libertad, no hay respuestas incorrectas ♡</p>
+      </div>
+
+      <div class="card" id="quiz-card">
+        <div class="quiz-progress" id="quiz-progress"></div>
+        <h3 class="question-title" id="question-title"></h3>
+        <div class="options-stack" id="options-stack"></div>
+        <div class="reaction-box" id="reaction-box"></div>
+        <button class="btn-primary" id="quiz-next-btn" type="button" style="display:none; margin-top:14px;">Continuar →</button>
+      </div>
+
+      <div class="card" id="quiz-done-card" style="display:none; text-align:center;">
+        <p id="quiz-final-msg" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--text-heading); margin-bottom:14px;"></p>
+        <button class="btn-primary" id="to-letter-btn" type="button"></button>
+      </div>
+
+      <div class="stage-nav-footer">
+        <button class="btn-secondary" type="button" onclick="goToStage(3)">← Juegos</button>
+        <button class="btn-secondary" type="button" onclick="goToStage(5)">Carta final →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 5: CARTA FINAL ==================== -->
+    <section id="stage-5" class="stage" aria-labelledby="letter-title">
+      <div class="stage-header">
+        <span class="stage-eyebrow">Etapa 5 de 5 · Para ti</span>
+        <h2 class="stage-title" id="letter-title"></h2>
+        <p class="stage-subtitle">Toca el sobre para abrir o cerrar la carta.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <button class="envelope-btn" id="envelope-btn" type="button" aria-expanded="false" aria-label="Abrir o cerrar el sobre">
+          <div class="envelope-body">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">♡</div>
+            <div class="envelope-label" id="envelope-label">Toca para abrir 💌</div>
+          </div>
+        </button>
+
+        <article class="letter-paper" id="letter-paper" aria-live="polite"></article>
+      </div>
+
+      <div class="stage-nav-footer">
+        <button class="btn-secondary" type="button" onclick="goToStage(4)">← Preguntas</button>
+        <button class="btn-secondary" type="button" onclick="goToStage(1)">Volver al inicio 🌸</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Un pequeño lugar para ti ♡</span> ·
+    <button class="reset-link" id="reset-all-btn" type="button">Reiniciar progreso</button>
+  </footer>
+
+  <!-- Elemento de audio opcional (solo se activa si el usuario pulsa el botón) -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

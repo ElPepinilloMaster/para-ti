@@ -1,0 +1,978 @@
+/* ============================================================================
+   ESTILOS — “Un pequeño lugar para ti ♡”
+   Paleta: rosa pastel, blanco, lila suave y detalles dorados.
+   Diseño responsive (celular, tablet y computadora).
+   ============================================================================ */
+
+:root {
+  --bg-top: #fffbfc;
+  --bg-mid: #fdf2f8;
+  --bg-lilac: #f5f0ff;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: #ffffff;
+  --border: rgba(244, 182, 206, 0.65);
+  --border-gold: rgba(217, 173, 108, 0.55);
+
+  --rose: #db5b89;
+  --rose-deep: #be3b6c;
+  --rose-soft: #fce7f3;
+  --lilac: #a78bfa;
+  --lilac-soft: #ede9fe;
+  --gold: #c9974c;
+  --gold-soft: #fef6e4;
+
+  --text-heading: #5a223b;
+  --text-body: #4a2838;
+  --text-muted: #8a5a71;
+
+  --shadow-soft: 0 10px 30px rgba(190, 59, 108, 0.08), 0 2px 8px rgba(167, 139, 250, 0.08);
+  --shadow-card: 0 14px 36px rgba(190, 59, 108, 0.11);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100dvh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-body);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(252, 231, 243, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(237, 233, 254, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(254, 246, 228, 0.7) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-lilac) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Fondo delicado de corazones, estrellas y flores */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-particle {
+  position: absolute;
+  top: -10vh;
+  opacity: 0.42;
+  user-select: none;
+  animation: gentleFloat linear infinite;
+}
+
+@keyframes gentleFloat {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.48; }
+  88% { opacity: 0.45; }
+  100% {
+    transform: translateY(115vh) translateX(24px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Barra superior fija */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--rose-deep);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.pill-btn.active {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+}
+
+.volume-slider {
+  width: 64px;
+  accent-color: var(--rose);
+  cursor: pointer;
+}
+
+/* Indicador discreto de etapas (navegable) */
+.stage-nav {
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.stage-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.stage-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.stage-tab .tab-ico {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.stage-tab:hover {
+  border-color: var(--rose);
+  color: var(--rose-deep);
+}
+
+.stage-tab.active {
+  background: linear-gradient(135deg, #db5b89, #c084fc);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(219, 91, 137, 0.26);
+}
+
+/* Contenedor principal */
+.app-container {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+.stage {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stage.active {
+  display: flex;
+  animation: fadeSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Encabezados */
+.stage-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stage-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.85rem, 5vw, 2.45rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.15;
+}
+
+.stage-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+/* Tarjeta base */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+}
+
+/* Botones */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #db5b89 0%, #c084fc 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(219, 91, 137, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(219, 91, 137, 0.34);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--rose-deep);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.stage-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   ETAPA 1: BIENVENIDA (POLAROID)
+   ============================================================================ */
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 28px 20px;
+}
+
+.polaroid-frame {
+  width: min(260px, 78vw);
+  background: #ffffff;
+  padding: 12px 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 36px rgba(90, 34, 59, 0.14);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 55%, #fef6e4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  color: var(--text-heading);
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder-ico {
+  font-size: 2.6rem;
+}
+
+.polaroid-placeholder-txt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.polaroid-caption {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* ============================================================================
+   ETAPA 2: MENSAJES PERSONALES
+   ============================================================================ */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.message-card.revealed {
+  border-color: var(--rose);
+}
+
+.message-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.message-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--rose-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.message-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.message-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.35s ease, margin-top 0.3s ease;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.message-card.revealed .message-body {
+  max-height: 180px;
+  opacity: 1;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ============================================================================
+   ETAPA 3: CINCO MINIJUEGOS
+   ============================================================================ */
+.games-progress-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.game-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.game-pill .gp-status {
+  font-size: 1.05rem;
+}
+
+.game-pill.active {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+
+.game-pill.completed {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--text-heading);
+}
+
+.game-panel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-panel.active {
+  display: flex;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+.game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  background: var(--rose-soft);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.victory-box {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fce7f3, #ede9fe);
+  border: 1.5px solid var(--rose);
+  text-align: center;
+}
+
+.victory-box.show {
+  display: flex;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+.victory-box p {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* Juego 1: Atrapa corazones */
+.catch-arena {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff5f8 0%, #f5f0ff 100%);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.falling-heart-target {
+  position: absolute;
+  top: -48px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease;
+}
+
+.falling-heart-target:active {
+  transform: scale(1.3);
+}
+
+/* Juego 2: Rompecabezas 3x3 */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: min(282px, 82vw);
+  height: min(282px, 82vw);
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--rose-soft);
+  border: 1.5px solid var(--border);
+}
+
+.puzzle-tile {
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.puzzle-tile.selected {
+  border-color: var(--gold);
+  transform: scale(0.94);
+  box-shadow: 0 0 0 3px rgba(201, 151, 76, 0.35);
+}
+
+/* Juego 3: Memoria 12 tarjetas */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mem-tile {
+  aspect-ratio: 1 / 1.08;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: linear-gradient(135deg, #fce7f3, #ede9fe);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.mem-tile.open,
+.mem-tile.matched {
+  background: #ffffff;
+  border-color: var(--rose);
+  transform: scale(1.03);
+}
+
+.mem-tile.matched {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* Juego 4: Raspa y descubre */
+.scratch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 170px;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold);
+  background: linear-gradient(135deg, #fff5f8, #fef6e4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.scratch-secret-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.35;
+}
+
+#scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.45s ease;
+}
+
+/* Juego 5: Encuentra el corazón perdido */
+.hidden-scene {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f5f0ff 0%, #fce7f3 60%, #fef6e4 100%);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.scene-item {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scene-item:active { transform: scale(0.9); }
+
+.scene-item.hint-glow {
+  box-shadow: 0 0 0 6px rgba(219, 91, 137, 0.28);
+  animation: pulseHint 1.2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.all-games-done-banner {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fef6e4, #fce7f3);
+  border: 1.5px solid var(--gold);
+  text-align: center;
+}
+
+.all-games-done-banner.show {
+  display: flex;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+/* ============================================================================
+   ETAPA 4: PREGUNTAS INTERACTIVAS
+   ============================================================================ */
+.quiz-progress {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.question-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.option-btn.selected {
+  background: linear-gradient(135deg, #fce7f3, #ede9fe);
+  border-color: var(--rose);
+  color: var(--text-heading);
+}
+
+.reaction-box {
+  display: none;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--text-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reaction-box.show {
+  display: block;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+/* ============================================================================
+   ETAPA 5: CARTA FINAL (SOBRE ANIMADO)
+   ============================================================================ */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.envelope-btn {
+  position: relative;
+  width: min(290px, 84vw);
+  height: 184px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff5f8, #fce7f3);
+  border: 1.5px solid var(--rose);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 98px;
+  background: linear-gradient(180deg, #f9c6d9, #f4a8c5);
+  clip-path: polygon(0 0, 50% 90%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #db5b89, #c9974c);
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(190, 59, 108, 0.35);
+  z-index: 4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.envelope-label {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  z-index: 2;
+}
+
+.envelope-btn.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-btn.open .envelope-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.7);
+}
+
+.letter-paper {
+  display: none;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  flex-direction: column;
+  gap: 14px;
+}
+
+.letter-paper.open {
+  display: flex;
+  animation: fadeSlideIn 0.55s ease;
+}
+
+.letter-paper p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-body);
+}
+
+.letter-signature {
+  margin-top: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--rose-deep);
+  text-align: right;
+}
+
+/* Pie de página discreto */
+.app-footer {
+  text-align: center;
+  padding: 12px 16px 28px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+.reset-link {
+  background: none;
+  border: none;
+  color: var(--rose-deep);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .volume-slider { width: 48px; }
+  .memory-grid { gap: 6px; }
+  .card { padding: 16px; }
+}
