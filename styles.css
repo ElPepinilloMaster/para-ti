@@ -404,6 +404,308 @@ html, body {
 }
 
 /* ============================================================================
+   REPRODUCTOR ESTILO SPOTIFY / VINILO GIRANDO
+   ============================================================================ */
+.vinyl-player {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(252, 231, 243, 0.85));
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+}
+
+.vinyl-disc-wrap {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.vinyl-disc {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ffffff 0 7px, #db5b89 7px 11px, #2b1824 11px 31px);
+  border: 2px solid var(--border-gold);
+  box-shadow: 0 6px 14px rgba(90, 34, 59, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: spinVinyl 6s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-player.playing .vinyl-disc {
+  animation-play-state: running;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-cover {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce7f3, #ede9fe);
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.vinyl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vinyl-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vinyl-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.vinyl-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vinyl-artist {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vinyl-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vinyl-skip-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--rose-deep);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.vinyl-skip-btn:hover {
+  background: var(--rose-soft);
+}
+
+.vinyl-skip-btn:active {
+  transform: scale(0.9);
+}
+
+.vinyl-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #db5b89, #c084fc);
+  color: #ffffff;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(219, 91, 137, 0.3);
+  transition: transform 0.16s ease;
+}
+
+.vinyl-play-btn:active {
+  transform: scale(0.92);
+}
+
+/* ============================================================================
+   GALERÍA TIPO POLAROID (“Pequeños recuerdos”)
+   ============================================================================ */
+.gallery-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.gallery-header {
+  text-align: center;
+}
+
+.gallery-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.gallery-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--rose-deep);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(90, 34, 59, 0.16);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.carousel-arrow:hover {
+  background: var(--rose-soft);
+}
+
+.carousel-arrow:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.carousel-arrow.prev { left: 4px; }
+.carousel-arrow.next { right: 4px; }
+
+.polaroid-carousel {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 12px 44px 18px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+.polaroid-carousel.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.polaroid-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-polaroid {
+  flex: 0 0 210px;
+  scroll-snap-align: center;
+  background: #ffffff;
+  padding: 10px 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 26px rgba(90, 34, 59, 0.11);
+  transform: rotate(-1.4deg);
+  transition: transform 0.25s ease;
+}
+
+.gallery-polaroid:nth-child(even) {
+  transform: rotate(1.4deg);
+}
+
+.gallery-polaroid:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.gallery-photo-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 60%, #fef6e4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.gallery-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-date {
+  margin-top: 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  text-align: center;
+}
+
+.gallery-caption {
+  margin-top: 2px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ============================================================================
    ETAPA 2: MENSAJES PERSONALES
    ============================================================================ */
 .messages-list {

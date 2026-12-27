@@ -58,18 +58,56 @@
   }
 
   /* ==========================================================================
-     MÚSICA OPCIONAL (NUNCA SE REPRODUCE AUTOMÁTICAMENTE)
+     MÚSICA OPCIONAL CON PLAYLIST (NUNCA SE REPRODUCE AUTOMÁTICAMENTE)
      ========================================================================== */
   let audioCtx = null;
   let musicPlaying = false;
   let synthTimer = null;
+  let currentTrackIdx = 0;
   const bgAudio = document.getElementById("bg-audio");
   const volSlider = document.getElementById("music-volume");
   const musicBtn = document.getElementById("music-toggle");
   const musicTxt = document.getElementById("music-txt");
 
-  function hasCustomMusic() {
-    return CFG.media.musicaArchivo && CFG.media.musicaArchivo !== "MUSICA_AQUI";
+  const synthMelodies = [
+    [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 440.0],
+    [392.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0, 392.0],
+    [440.0, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 440.0]
+  ];
+  let melodyIdx = 0;
+
+  function getPlaylist() {
+    if (Array.isArray(CFG.playlist) && CFG.playlist.length > 0) return CFG.playlist;
+    return [{ titulo: "Una canción para ti", artista: "Pensando en ti ♡", archivo: "MUSICA_1_AQUI", portada: "PORTADA_1_AQUI" }];
+  }
+
+  function getCurrentTrack() {
+    const list = getPlaylist();
+    return list[currentTrackIdx % list.length];
+  }
+
+  function hasCustomTrackFile(track) {
+    return track.archivo && !track.archivo.includes("_AQUI");
+  }
+
+  function renderCurrentTrackUI() {
+    const list = getPlaylist();
+    const track = getCurrentTrack();
+    const numEl = document.getElementById("vinyl-track-num");
+    const titleEl = document.getElementById("vinyl-title");
+    const artistEl = document.getElementById("vinyl-artist");
+    const coverEl = document.getElementById("vinyl-cover");
+
+    if (numEl) numEl.textContent = `Canción ${currentTrackIdx + 1} de ${list.length}`;
+    if (titleEl) titleEl.textContent = track.titulo;
+    if (artistEl) artistEl.textContent = track.artista;
+    if (coverEl) {
+      if (track.portada && !track.portada.includes("_AQUI")) {
+        coverEl.innerHTML = `<img src="${track.portada}" alt="Portada" />`;
+      } else {
+        coverEl.textContent = "🎵";
+      }
+    }
   }
 
   function playSoftTone(freq, dur = 0.85) {
@@ -95,38 +133,68 @@
     } catch (e) {}
   }
 
-  const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 440.0];
-  let melodyIdx = 0;
+  function stopPlayback() {
+    bgAudio.pause();
+    clearInterval(synthTimer);
+    synthTimer = null;
+    musicPlaying = false;
+    syncMusicButtons();
+  }
 
-  function toggleMusic() {
-    if (hasCustomMusic()) {
-      if (!bgAudio.src) bgAudio.src = CFG.media.musicaArchivo;
+  function startPlayback() {
+    const track = getCurrentTrack();
+    clearInterval(synthTimer);
+    synthTimer = null;
+    bgAudio.pause();
+
+    if (hasCustomTrackFile(track)) {
+      if (bgAudio.getAttribute("data-src") !== track.archivo) {
+        bgAudio.src = track.archivo;
+        bgAudio.setAttribute("data-src", track.archivo);
+      }
       bgAudio.volume = parseFloat(volSlider.value);
-      if (musicPlaying) {
-        bgAudio.pause();
-        musicPlaying = false;
-      } else {
-        bgAudio.play().catch(() => {});
-        musicPlaying = true;
-      }
+      bgAudio.play().catch(() => {});
     } else {
-      if (musicPlaying) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-        musicPlaying = false;
-      } else {
-        musicPlaying = true;
-        playSoftTone(melodyNotes[melodyIdx++ % melodyNotes.length]);
-        synthTimer = setInterval(() => {
-          playSoftTone(melodyNotes[melodyIdx++ % melodyNotes.length]);
-        }, 850);
-      }
+      const notes = synthMelodies[currentTrackIdx % synthMelodies.length];
+      melodyIdx = 0;
+      playSoftTone(notes[melodyIdx++ % notes.length]);
+      synthTimer = setInterval(() => {
+        playSoftTone(notes[melodyIdx++ % notes.length]);
+      }, 850);
     }
+    musicPlaying = true;
+    syncMusicButtons();
+  }
+
+  function syncMusicButtons() {
     musicBtn.classList.toggle("active", musicPlaying);
     musicTxt.textContent = musicPlaying ? "Pausar" : "Música";
+
+    const vinylPlayer = document.getElementById("vinyl-player");
+    const vinylPlayBtn = document.getElementById("vinyl-play-btn");
+    if (vinylPlayer) vinylPlayer.classList.toggle("playing", musicPlaying);
+    if (vinylPlayBtn) vinylPlayBtn.textContent = musicPlaying ? "❚❚" : "▶";
+  }
+
+  function toggleMusic() {
+    if (musicPlaying) stopPlayback();
+    else startPlayback();
+  }
+
+  function changeTrack(delta) {
+    const list = getPlaylist();
+    currentTrackIdx = (currentTrackIdx + delta + list.length) % list.length;
+    renderCurrentTrackUI();
+    if (musicPlaying) startPlayback();
   }
 
   musicBtn.addEventListener("click", toggleMusic);
+  const vinylPlayBtnEl = document.getElementById("vinyl-play-btn");
+  if (vinylPlayBtnEl) vinylPlayBtnEl.addEventListener("click", toggleMusic);
+  const vinylPrevBtn = document.getElementById("vinyl-prev-btn");
+  if (vinylPrevBtn) vinylPrevBtn.addEventListener("click", () => changeTrack(-1));
+  const vinylNextBtn = document.getElementById("vinyl-next-btn");
+  if (vinylNextBtn) vinylNextBtn.addEventListener("click", () => changeTrack(1));
   volSlider.addEventListener("input", () => {
     if (bgAudio) bgAudio.volume = parseFloat(volSlider.value);
   });
@@ -180,6 +248,65 @@
     }
 
     document.getElementById("welcome-start-btn").addEventListener("click", () => goToStage(2));
+
+    // Reproductor de vinilo con playlist
+    renderCurrentTrackUI();
+  }
+
+  function initGallery() {
+    if (!CFG.galeria) return;
+    document.getElementById("gallery-title").textContent = CFG.galeria.titulo;
+    document.getElementById("gallery-sub").textContent = CFG.galeria.subtitulo;
+    const carousel = document.getElementById("polaroid-carousel");
+    carousel.innerHTML = "";
+
+    CFG.galeria.fotos.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "gallery-polaroid";
+      const hasImg = item.src && !item.src.includes("_AQUI");
+      card.innerHTML = `
+        <div class="gallery-photo-box">
+          ${
+            hasImg
+              ? `<img src="${item.src}" alt="${item.frase}" loading="lazy" />`
+              : `<span style="font-size:2rem;">${item.icono || "🌸"}</span><span style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">${item.src}</span>`
+          }
+        </div>
+        <div class="gallery-date">${item.fecha || ""}</div>
+        <div class="gallery-caption">${item.frase || ""}</div>
+      `;
+      carousel.appendChild(card);
+    });
+
+    // Botones ◀ y ▶ para mover el carrusel fácilmente en celular y computadora
+    const prevBtn = document.getElementById("gallery-prev");
+    const nextBtn = document.getElementById("gallery-next");
+    if (prevBtn && nextBtn) {
+      prevBtn.onclick = () => carousel.scrollBy({ left: -224, behavior: "smooth" });
+      nextBtn.onclick = () => carousel.scrollBy({ left: 224, behavior: "smooth" });
+    }
+
+    // Permitir arrastrar con el mouse en computadora
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    carousel.addEventListener("mousedown", (e) => {
+      isDown = true;
+      carousel.classList.add("dragging");
+      startX = e.pageX - carousel.offsetLeft;
+      startScrollLeft = carousel.scrollLeft;
+    });
+    window.addEventListener("mouseup", () => {
+      isDown = false;
+      carousel.classList.remove("dragging");
+    });
+    carousel.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - carousel.offsetLeft;
+      carousel.scrollLeft = startScrollLeft - (x - startX) * 1.4;
+    });
   }
 
   /* ==========================================================================
@@ -781,6 +908,7 @@
   initAmbientParticles();
   initWelcome();
   initMessages();
+  initGallery();
   shufflePuzzle();
   initMemoryGame();
   initFindHeartGame();

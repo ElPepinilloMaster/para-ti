@@ -55,6 +55,25 @@
         <h1 class="stage-title" id="welcome-title"></h1>
         <p class="stage-subtitle" id="welcome-subtitle"></p>
 
+        <!-- Reproductor estilo vinilo girando -->
+        <div class="vinyl-player" id="vinyl-player">
+          <div class="vinyl-disc-wrap">
+            <div class="vinyl-disc">
+              <div class="vinyl-cover" id="vinyl-cover">🎵</div>
+            </div>
+          </div>
+          <div class="vinyl-info">
+            <div class="vinyl-eyebrow" id="vinyl-track-num">Canción 1 de 3</div>
+            <div class="vinyl-title" id="vinyl-title">Una canción para ti</div>
+            <div class="vinyl-artist" id="vinyl-artist">Pensando en ti ♡</div>
+          </div>
+          <div class="vinyl-controls">
+            <button class="vinyl-skip-btn" id="vinyl-prev-btn" type="button" aria-label="Canción anterior">⏮</button>
+            <button class="vinyl-play-btn" id="vinyl-play-btn" type="button" aria-label="Reproducir o pausar canción">▶</button>
+            <button class="vinyl-skip-btn" id="vinyl-next-btn" type="button" aria-label="Siguiente canción">⏭</button>
+          </div>
+        </div>
+
         <button class="btn-primary" id="welcome-start-btn" type="button"></button>
       </div>
     </section>
@@ -68,6 +87,19 @@
       </div>
 
       <div class="messages-list" id="messages-list"></div>
+
+      <!-- Galería tipo Polaroid deslizable -->
+      <div class="gallery-block" id="gallery-block">
+        <div class="gallery-header">
+          <h3 class="gallery-title" id="gallery-title"></h3>
+          <p class="gallery-sub" id="gallery-sub"></p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow prev" id="gallery-prev" type="button" aria-label="Foto anterior">◀</button>
+          <div class="polaroid-carousel" id="polaroid-carousel"></div>
+          <button class="carousel-arrow next" id="gallery-next" type="button" aria-label="Siguiente foto">▶</button>
+        </div>
+      </div>
 
       <button class="btn-primary" id="to-games-btn" type="button" style="display:none;"></button>
 

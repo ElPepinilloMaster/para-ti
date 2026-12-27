@@ -5,7 +5,7 @@
  * ============================================================================
  */
 window.APP_CONFIG = {
-  tituloExperiencia: "Un pequeño lugar para ti ♡",
+  tituloExperiencia: "Recuerdos que empiezan y no terminan♡",
 
   // --------------------------------------------------------------------------
   // 1. FOTOGRAFÍAS Y MÚSICA
@@ -18,8 +18,50 @@ window.APP_CONFIG = {
   media: {
     fotoPrincipal: "FOTO_PRINCIPAL_AQUI",
     fotoPrincipalPie: "Un pequeño lugar pensando en ti ♡",
-    fotoRompecabezas: "FOTO_ROMPECABEZAS_AQUI",
-    musicaArchivo: "MUSICA_AQUI"
+    fotoRompecabezas: "FOTO_ROMPECABEZAS_AQUI"
+  },
+
+  // --------------------------------------------------------------------------
+  // 1A. LISTA DE CANCIONES (REPRODUCTOR DE VINILO)
+  // Puedes agregar todas las canciones que quieras aquí.
+  // Cambia "MUSICA_1_AQUI" por tu archivo (ej. "cancion1.mp3") y
+  // "PORTADA_1_AQUI" por la foto de portada (opcional).
+  // --------------------------------------------------------------------------
+  playlist: [
+    {
+      titulo: "Por Primera Vez",
+      artista: "Camilo & Evaluna Montaner ♡",
+      archivo: "can1.mp3",
+      portada: "PORTADA_1_AQUI"
+    },
+    {
+      titulo: "Eres",
+      artista: "Café Tacvba ✨",
+      archivo: "can2.mp3",
+      portada: "PORTADA_2_AQUI"
+    },
+    {
+      titulo: "Ojitos Lindos",
+      artista: "Bad Bunny ft. Bomba Estéreo 🌷",
+      archivo: "can3.mp3",
+      portada: "PORTADA_3_AQUI"
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 1B. GALERÍA TIPO POLAROID (“Pequeños recuerdos”)
+  // Cambia cada "FOTO_GALERIA_X_AQUI" por el nombre de tu foto (ej. "I1.png")
+  // --------------------------------------------------------------------------
+  galeria: {
+    titulo: "Pequeños recuerdos ♡",
+    subtitulo: "Desliza hacia los lados para ver cada fotito",
+    fotos: [
+      { src: "FOTO_GALERIA_1_AQUI", icono: "🌸", fecha: "Recuerdo 01", frase: "Un momento que me sacó una sonrisa" },
+      { src: "FOTO_GALERIA_2_AQUI", icono: "✨", fecha: "Recuerdo 02", frase: "Esa vibra tan bonita que tienes" },
+      { src: "FOTO_GALERIA_3_AQUI", icono: "🌷", fecha: "Recuerdo 03", frase: "Me encanta compartir ratitos contigo" },
+      { src: "FOTO_GALERIA_4_AQUI", icono: "🦋", fecha: "Recuerdo 04", frase: "Ojalá vengan muchos más momentos así" },
+      { src: "FOTO_GALERIA_5_AQUI", icono: "♡", fecha: "Recuerdo 05", frase: "Un espacio guardado para nosotros" }
+    ]
   },
 
   // --------------------------------------------------------------------------
@@ -27,7 +69,7 @@ window.APP_CONFIG = {
   // --------------------------------------------------------------------------
   bienvenida: {
     titulo: "Tengo algo especial que quiero compartir contigo",
-    subtitulo: "Preparé un pequeño lugar pensando en ti",
+    subtitulo: "Preparé algo bonito pensando en ti",
     boton: "Comenzar ♡"
   },
 
@@ -176,11 +218,17 @@ window.APP_CONFIG = {
     titulo: "Una última cosita...",
     parrafos: [
       "Holaaa, llegaste hasta el final.",
-      "Quizás te preguntes por qué hice todo esto. La verdad es que quería hacer algo diferente para ti, algo que te sacara una sonrisa.",
+      "Quizás te preguntes por qué hice todo esto. La verdad es que quería hacer algo diferente para ti, algo que te sacara una sonrisa pitufina.",
       "Quiero que sepas que me gusta tu forma de ser, me gusta conversar contigo y me gustaría seguir conociéndote.",
       "No sé qué pueda pasar más adelante, pero sí sé que me gustaría compartir más momentos contigo, reírnos, hablar de cualquier tontería y crear recuerdos bonitos.",
       "No tienes que responder nada especial después de leer esto. Simplemente quería que lo supieras.",
-      "Gracias por tomarte el tiempo de recorrer este pequeño lugar. ❤️"
+      "Gracias por tomarte el tiempo de recorrer este pequeño lugar. Bueno, espera... JAJAJA, ¿pensabas que ya había terminado?",
+      "Es que tengo algo más que decirte.",
+      "No sé cómo explicarlo, pero tienes algo que hace que hablar contigo sea bonito, incluso cuando nuestras conversaciones son de las cosas más random del mundo.",
+      "Y no sé si te lo he dicho, pero espero que nunca te canses de mis ocurrencias, mis bromitas y de vez en cuando mis mensajes sin sentido. JAJAJA.",
+      "Me gustaría seguir compartiendo risas contigo, molestarte un poquito, conocer más de ti y, sobre todo, seguir viendo esa sonrisa pitufina que tanto menciono. 💙",
+      "Así que nada, no cambies esa forma tan bonita de ser.",
+      "Y si algún día necesitas un compañero para hacer tonterías, ya sabes dónde encontrarme. 🤭❤️"
     ],
     firma: "Con cariño, alguien que quiere conocerte más ♡"
   }
