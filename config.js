@@ -16,7 +16,7 @@ window.APP_CONFIG = {
   // sin errores.
   // --------------------------------------------------------------------------
   media: {
-    fotoPrincipal: "FOTO_PRINCIPAL_AQUI",
+    fotoPrincipal: "ImagenPrincipal.jpeg",
     fotoPrincipalPie: "Un pequeño lugar pensando en ti ♡",
     fotoRompecabezas: "FOTO_ROMPECABEZAS_AQUI"
   },
