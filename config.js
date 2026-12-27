@@ -56,11 +56,11 @@ window.APP_CONFIG = {
     titulo: "Pequeños recuerdos ♡",
     subtitulo: "Desliza hacia los lados para ver cada fotito",
     fotos: [
-      { src: "FOTO_GALERIA_1_AQUI", icono: "🌸", fecha: "Recuerdo 01", frase: "Un momento que me sacó una sonrisa" },
-      { src: "FOTO_GALERIA_2_AQUI", icono: "✨", fecha: "Recuerdo 02", frase: "Esa vibra tan bonita que tienes" },
-      { src: "FOTO_GALERIA_3_AQUI", icono: "🌷", fecha: "Recuerdo 03", frase: "Me encanta compartir ratitos contigo" },
-      { src: "FOTO_GALERIA_4_AQUI", icono: "🦋", fecha: "Recuerdo 04", frase: "Ojalá vengan muchos más momentos así" },
-      { src: "FOTO_GALERIA_5_AQUI", icono: "♡", fecha: "Recuerdo 05", frase: "Un espacio guardado para nosotros" }
+      { src: "ima1.jpeg", icono: "🌸", fecha: "Recuerdo 01", frase: "Un momento que me sacó una sonrisa" },
+      { src: "ima2.jpeg", icono: "✨", fecha: "Recuerdo 02", frase: "Esa vibra tan bonita que tienes" },
+      { src: "ima3.jpeg", icono: "🌷", fecha: "Recuerdo 03", frase: "Me encanta compartir ratitos contigo" },
+      { src: "ima4.png", icono: "🦋", fecha: "Recuerdo 04", frase: "Ojalá vengan muchos más momentos así" },
+      { src: "ima5.jpeg", icono: "♡", fecha: "Recuerdo 05", frase: "Un espacio guardado para nosotros" }
     ]
   },
 
